@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 11:20:31 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/24 13:28:29 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/25 14:39:58 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,19 +65,23 @@ void	m_puthexa(const char format, const long long x)
 	}
 }
 
+void	m_putadr(void *adr)
+{
+	unsigned long	x;
+
+	if (!adr)
+	{
+		write(1, "(nil)", 5);
+		return ;
+	}
+	x = (unsigned long)adr;
+	write(1, "0x", 2);
+	m_puthexa('x', x);
+	return ;
+}
+
 #include <stdio.h>
 int	main(void)
 {
-	m_putchar('c');
-	m_putchar('\n');
-	m_putstr("Hello World");
-	m_putchar('\n');
-	m_putnbr(-7444444444);
-	printf("\n");
-	m_putchar('\n');
-	m_puthexa('X', 42);
-	m_putchar('\n');
-	m_puthexa('x', 42);
-	printf("\n%x", 42);
-	printf("\n%X", 42);
+	m_putadr(ok);
 }

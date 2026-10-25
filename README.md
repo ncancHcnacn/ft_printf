@@ -70,21 +70,10 @@ cc -Wall -Wextra -Werror main.c -L. -lftprintf -o test
 ./test
 ```
 
-### Norm
-
-The code follows the 42 Norm. You can check it with:
-
-```bash
-norminette
-```
-
 ## Resources
 
-- `man 3 printf` — reference for the behavior of the original function
-- `man 3 stdarg` — documentation on variadic functions
-- [GNU C Library — Formatted Output](https://www.gnu.org/software/libc/manual/html_node/Formatted-Output.html)
-- [cppreference — printf](https://en.cppreference.com/w/c/io/fprintf)
-- [cppreference — Variadic arguments](https://en.cppreference.com/w/c/variadic)
+- `man 1` — Executable programs or shell commands 
+- `man 3` — Library calls (functions within program libraries) 
 
 ### Use of AI
 
