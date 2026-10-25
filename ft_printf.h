@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 12:29:55 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/24 15:14:05 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/25 14:51:15 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 //INCLUDES
 # include <unistd.h>
 # include <stdlib.h>
+# include <stdarg.h>
 
 //PRINTF PROTOTYPE
 int		ft_printf(const char *format, ...);
