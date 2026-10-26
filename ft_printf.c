@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 12:55:09 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/26 18:20:37 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/26 18:33:35 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,22 +33,19 @@ int	ft_printf(const char *format, ...)
 {
 	va_list	args;
 	int		len;
-	int		i;
 
-	i = 0;
 	len = 0;
 	va_start(args, format);
-	while (format[i] != '\0')
+	while (*format != '\0')
 	{
-		if (format[i] == '%' && format[i + 1])
+		if (*format == '%' && *(format + 1))
 		{
-			len += format_exe(args, format[i + 1]);
-			i += 2;
+			len += format_exe(args, *(format + 1));
+			format += 2;
 		}
 		else
 		{
-			len += m_putchar(format[i]);
-			i++;
+			len += m_putchar(*(format++));
 		}
 	}
 	va_end(args);
@@ -59,7 +56,7 @@ int	ft_printf(const char *format, ...)
 int	main(void)
 {
 	printf("--- FT ---\n");
-	ft_printf("%00d\n", 42);
+	ft_printf("%d\n", 42);
 	printf("--- LIB ---\n");
-	printf("%OOd\n", 42);
+	printf("%d\n", 42);
 }
