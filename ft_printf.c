@@ -6,36 +6,57 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 12:55:09 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/25 15:18:28 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/26 12:07:52 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
+int	format_exe(va_list args, const char c)
+{
+	if (c == 'c')
+		return (m_putchar(va_arg(args, int)));
+	if (c == 's')
+		return (m_putstr(va_arg(args, char*)));
+	if (c == '%')
+		return (m_putchar('%'));
+	if (c == 'd' || c == 'i' || c == 'u')
+		return (m_putnbr(va_arg(args, int)));
+	if (c == 'x' || c == 'X')
+		return (m_puthexa(c, va_arg(args, int)));
+	if (c == 'p')
+		return (m_putadr(va_arg(args, void*)));
+	return (0);
+}
+
 int	ft_printf(const char *format, ...)
 {
 	va_list	args;
+	int		len;
+	int		i;
 
+	i = 0;
+	len = 0;
 	va_start(args, format);
-	while (*format)
+	while (format[i] != '\0')
 	{
-		if (escape_checker(*format) || format_checker(*format))
+		if (format[i] == '%' && format[i + 1])
 		{
-			m_printargs(const char c);
-			format++;
+			len += format_exe(args, format[i + 1]);
+			i += 2;
 		}
 		else
 		{
-			m_putchar(*format);
+			len += m_putchar(format[i]);
+			i++;
 		}
-		format++;
 	}
 	va_end(args);
-	// DOIT RETURN STRLEN DU PRINT
+	return (len);
 }
 
 #include <stdio.h>
 int	main(void)
 {
-
+	printf("%++d", -500);
 }

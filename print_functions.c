@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 11:20:31 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/25 16:02:35 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/26 11:01:47 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,23 +31,21 @@ int	m_putstr(const char *str)
 	return (i);
 }
 
-int	m_putnbr(int x) //CHECK ET FIX LE INT MAX
+int	m_putnbr(long long x)
 {
 	int			i;
-	long		nbr;
 
-	nbr = x;
 	i = 0;
-	if (nbr < 0)
+	if (x < 0)
 	{
 		i = m_putchar('-');
-		nbr = -nbr;
+		x = -x;
 	}
-	if (nbr > 10)
+	if (x > 10)
 	{
-		i += m_putnbr((nbr / 10));
+		i += m_putnbr((x / 10));
 	}
-	i += m_putchar((nbr % 10) + '0');
+	i += m_putchar((x % 10) + '0');
 	return (i);
 }
 

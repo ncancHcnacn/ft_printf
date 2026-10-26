@@ -5,7 +5,7 @@ AR = ar
 CFLAGS = -Wall -Wextra -Werror
 ARFLAGS := rcs
 
-SRC =	parse_functions.c \
+SRC =	ft_printf.c \
 		print_functions.c \
 
 OBJ = $(SRC:.c=.o)
