@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 11:20:31 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/26 11:01:47 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/26 12:43:54 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,11 @@ int	m_putstr(const char *str)
 {
 	int	i;
 
+	if (!str)
+	{
+		write(1, "(null)", 6);
+		return (6);
+	}
 	i = 0;
 	while (*str)
 	{
@@ -42,9 +47,7 @@ int	m_putnbr(long long x)
 		x = -x;
 	}
 	if (x > 10)
-	{
 		i += m_putnbr((x / 10));
-	}
 	i += m_putchar((x % 10) + '0');
 	return (i);
 }
@@ -60,7 +63,7 @@ int	m_puthexa(const char format, int x)
 	if (format == 'x')
 	{
 		hexa_base = "0123456789abcdef";
-		if (nbr > 16)
+		if (nbr >= 16)
 			i += m_puthexa(format, nbr / 16);
 		i += m_putchar(hexa_base[nbr % 16]);
 		return (i);
@@ -68,7 +71,7 @@ int	m_puthexa(const char format, int x)
 	if (format == 'X')
 	{
 		hexa_base = "0123456789ABCDEF";
-		if (nbr > 16)
+		if (nbr >= 16)
 			i += m_puthexa(format, nbr / 16);
 		i += m_putchar(hexa_base[nbr % 16]);
 		return (i);
