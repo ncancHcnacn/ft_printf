@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 11:20:31 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/26 12:43:54 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/26 13:29:39 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ int	m_putnbr(long long x)
 		i = m_putchar('-');
 		x = -x;
 	}
-	if (x > 10)
+	if (x >= 10)
 		i += m_putnbr((x / 10));
 	i += m_putchar((x % 10) + '0');
 	return (i);
