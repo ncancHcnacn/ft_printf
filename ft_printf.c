@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 12:55:09 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/26 13:29:57 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/26 18:20:37 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,11 +54,12 @@ int	ft_printf(const char *format, ...)
 	va_end(args);
 	return (len);
 }
-/*
+
 #include <stdio.h>
 int	main(void)
 {
-	ft_printf("%X\n", -42);
-	printf("%X", -42);
+	printf("--- FT ---\n");
+	ft_printf("%00d\n", 42);
+	printf("--- LIB ---\n");
+	printf("%OOd\n", 42);
 }
-*/
