@@ -7,7 +7,6 @@ ARFLAGS := rcs
 
 SRC =	ft_printf.c \
 		print_functions.c \
-		print_functions2.c \
 
 OBJ = $(SRC:.c=.o)
 

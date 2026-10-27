@@ -6,17 +6,11 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 11:20:31 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/27 20:29:45 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/27 20:32:36 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-
-int	m_putchar(const char c)
-{
-	write(1, &c, 1);
-	return (1);
-}
 
 int	m_putstr(const char *str)
 {
@@ -45,6 +39,17 @@ int	m_putnbr(long long x)
 	}
 	if (x >= 10)
 		i += m_putnbr(x / 10);
+	i += m_putchar((x % 10) + '0');
+	return (i);
+}
+
+int	m_putunnbr(unsigned int x)
+{
+	int	i;
+
+	i = 0;
+	if (x >= 10)
+		i += m_putunnbr(x / 10);
 	i += m_putchar((x % 10) + '0');
 	return (i);
 }

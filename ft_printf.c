@@ -6,11 +6,17 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 12:55:09 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/27 20:19:10 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/27 20:35:46 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+
+int	m_putchar(const char c)
+{
+	write(1, &c, 1);
+	return (1);
+}
 
 int	format_exe(va_list args, const char c)
 {
@@ -46,9 +52,7 @@ int	ft_printf(const char *format, ...)
 			format += 2;
 		}
 		else
-		{
 			len += m_putchar(*(format++));
-		}
 	}
 	va_end(args);
 	return (len);
