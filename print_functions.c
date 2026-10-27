@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 11:20:31 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/27 19:07:01 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/27 20:14:08 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ int	m_puthexa(const char format, unsigned int x)
 
 int	m_putadr(void *adr)
 {
-	unsigned long	x;
+	unsigned int	x;
 	int				i;
 
 	i = 0;

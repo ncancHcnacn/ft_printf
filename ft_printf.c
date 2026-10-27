@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 12:55:09 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/27 19:12:59 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/27 20:13:00 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	format_exe(va_list args, const char c)
 	if (c == 'u')
 		return (m_putunnbr(va_arg(args, unsigned int)));
 	if (c == 'x' || c == 'X')
-		return (m_puthexa(c, va_arg(args, int)));
+		return (m_puthexa(c, va_arg(args, unsigned int)));
 	if (c == 'p')
 		return (m_putadr(va_arg(args, void *)));
 	return (0);
