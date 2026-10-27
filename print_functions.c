@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 11:20:31 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/27 20:21:53 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/27 20:29:45 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,11 +76,9 @@ int	m_puthexa(const char format, unsigned long x)
 
 int	m_putadr(void *adr)
 {
-	unsigned int	x;
-	int				i;
+	int		i;
 
 	i = 0;
-	x = (unsigned long)adr;
 	if (!adr)
 		return (m_putstr("(nil)"));
 	i += m_putstr("0x");
