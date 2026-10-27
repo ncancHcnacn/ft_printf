@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 11:20:31 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/26 13:29:39 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/27 18:59:23 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,33 +47,31 @@ int	m_putnbr(long long x)
 		x = -x;
 	}
 	if (x >= 10)
-		i += m_putnbr((x / 10));
+		i += m_putnbr(x / 10);
 	i += m_putchar((x % 10) + '0');
 	return (i);
 }
 
-int	m_puthexa(const char format, int x)
+int	m_puthexa(const char format, unsigned int x)
 {
-	long long	nbr;
 	char		*hexa_base;
 	int			i;
 
-	nbr = x;
 	i = 0;
 	if (format == 'x')
 	{
 		hexa_base = "0123456789abcdef";
-		if (nbr >= 16)
-			i += m_puthexa(format, nbr / 16);
-		i += m_putchar(hexa_base[nbr % 16]);
+		if (x >= 16)
+			i += m_puthexa(format, x / 16);
+		i += m_putchar(hexa_base[x % 16]);
 		return (i);
 	}
 	if (format == 'X')
 	{
 		hexa_base = "0123456789ABCDEF";
-		if (nbr >= 16)
-			i += m_puthexa(format, nbr / 16);
-		i += m_putchar(hexa_base[nbr % 16]);
+		if (x >= 16)
+			i += m_puthexa(format, x / 16);
+		i += m_putchar(hexa_base[x % 16]);
 		return (i);
 	}
 	return (0);
@@ -81,14 +79,13 @@ int	m_puthexa(const char format, int x)
 
 int	m_putadr(void *adr)
 {
-	unsigned long	x;
+	unsigned int	x;
 	int				i;
 
 	i = 0;
 	if (!adr)
 	{
-		write(1, "(nil)", 5);
-		i = 5;
+		i += m_putstr("(nil)");
 		return (i);
 	}
 	x = (unsigned long)adr;
