@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 11:20:31 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/27 20:14:08 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/27 20:21:53 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ int	m_putnbr(long long x)
 	return (i);
 }
 
-int	m_puthexa(const char format, unsigned int x)
+int	m_puthexa(const char format, unsigned long x)
 {
 	char		*hexa_base;
 	int			i;
@@ -80,10 +80,10 @@ int	m_putadr(void *adr)
 	int				i;
 
 	i = 0;
+	x = (unsigned long)adr;
 	if (!adr)
 		return (m_putstr("(nil)"));
-	x = (unsigned long)adr;
 	i += m_putstr("0x");
-	i += m_puthexa('x', x);
+	i += m_puthexa('x', (unsigned long)adr);
 	return (i);
 }
