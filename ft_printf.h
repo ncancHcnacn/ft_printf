@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 12:29:55 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/27 18:48:20 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/27 19:12:19 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,8 @@ int	m_putstr(const char *str);
 int	m_putnbr(long long x);
 int	m_puthexa(const char format, unsigned int x);
 int	m_putadr(void *ptr);
+//PRINT FUNCTIONS2
+int	m_putunnbr(unsigned int x);
 //PRINT MANAGEMENT
 int	format_exe(va_list args, const char c);
 

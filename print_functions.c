@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 11:20:31 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/27 18:59:23 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/27 19:07:01 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,10 +23,7 @@ int	m_putstr(const char *str)
 	int	i;
 
 	if (!str)
-	{
-		write(1, "(null)", 6);
-		return (6);
-	}
+		return (m_putstr("(null)"));
 	i = 0;
 	while (*str)
 	{
@@ -43,7 +40,7 @@ int	m_putnbr(long long x)
 	i = 0;
 	if (x < 0)
 	{
-		i = m_putchar('-');
+		i += m_putchar('-');
 		x = -x;
 	}
 	if (x >= 10)
@@ -79,15 +76,12 @@ int	m_puthexa(const char format, unsigned int x)
 
 int	m_putadr(void *adr)
 {
-	unsigned int	x;
+	unsigned long	x;
 	int				i;
 
 	i = 0;
 	if (!adr)
-	{
-		i += m_putstr("(nil)");
-		return (i);
-	}
+		return (m_putstr("(nil)"));
 	x = (unsigned long)adr;
 	i += m_putstr("0x");
 	i += m_puthexa('x', x);

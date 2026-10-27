@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 12:55:09 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/27 18:24:30 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/27 19:12:59 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,10 @@ int	format_exe(va_list args, const char c)
 		return (m_putstr(va_arg(args, char *)));
 	if (c == '%')
 		return (m_putchar('%'));
-	if (c == 'd' || c == 'i' || c == 'u')
+	if (c == 'd' || c == 'i')
 		return (m_putnbr(va_arg(args, int)));
+	if (c == 'u')
+		return (m_putunnbr(va_arg(args, unsigned int)));
 	if (c == 'x' || c == 'X')
 		return (m_puthexa(c, va_arg(args, int)));
 	if (c == 'p')
