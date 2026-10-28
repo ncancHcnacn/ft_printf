@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 12:55:09 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/27 23:54:09 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/10/28 01:51:13 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,6 @@ int	ft_printf(const char *format, ...)
 	va_end(args);
 	return (len);
 }
-
 /*
 #include <stdio.h>
 #include <limits.h>
