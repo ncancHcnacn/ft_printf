@@ -6,7 +6,15 @@ CFLAGS = -Wall -Wextra -Werror
 ARFLAGS := rcs
 
 SRC =	ft_printf.c \
-		print_functions.c \
+		srcs/m_putchar.c \
+		srcs/m_putstr.c \
+		srcs/m_putadr.c \
+		srcs/m_puthexa.c \
+		srcs/m_putnbr.c \
+		srcs/m_putunnbr.c \
+		srcs/parse.c \
+		srcs/config_manager.c \
+		srcs/utils.c \
 
 OBJ = $(SRC:.c=.o)
 
@@ -27,3 +35,4 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
+
