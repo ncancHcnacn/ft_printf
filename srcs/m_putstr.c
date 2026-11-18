@@ -6,13 +6,23 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 13:14:47 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/19 00:18:19 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/19 00:35:17 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/ft_printf.h"
 
-int	put_n(char c, int n)
+int	m_strlen(const char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+		i++;
+	return (i);
+}
+
+int	put_pad(char c, int n)
 {
 	int	i;
 
@@ -30,22 +40,18 @@ int	m_putstr(const char *str, t_cfg *cfg)
 	int	len;
 	int	pad;
 
-	if (!str && cfg->dot == TRUE && cfg->dot_value < 6)
-		str = "";
-	else if (!str)
+	if (!str)
 		str = "(null)";
-	len = 0;
-	while (str[len])
-		len++;
+	len = m_strlen(str);
 	if (cfg->dot == TRUE && cfg->dot_value < len)
 		len = cfg->dot_value;
 	pad = cfg->larg - len;
 	if (pad < 0)
 		pad = 0;
 	if (cfg->align == FALSE)
-		put_n(' ', pad);
+		put_pad(' ', pad);
 	write(1, str, len);
 	if (cfg->align == TRUE)
-		put_n(' ', pad);
+		put_pad(' ', pad);
 	return (len + pad);
 }
