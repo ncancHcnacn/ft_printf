@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 13:14:20 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/15 13:23:25 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/18 23:58:56 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	m_putunnbr(unsigned int x, t_cfg *cfg)
 	(void)cfg;
 	i = 0;
 	if (x >= 10)
-		i += m_putunnbr((x / 10), cfg);
-	i += m_putchar(((x % 10) + '0'), cfg);
+		i += b_putunnbr(x / 10);
+	i += b_putchar((x % 10) + '0');
 	return (i);
 }

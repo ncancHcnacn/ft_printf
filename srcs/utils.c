@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 14:26:30 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/18 22:51:18 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/19 00:00:55 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,4 +57,14 @@ int	m_isdigit(const char c)
 	if (c >= '1' && c <= '9')
 		return (1);
 	return (0);
+}
+
+char	*base_selector(const char c)
+{
+	if (c == 'x')
+		return ("0123456789abcdef");
+	else if (c == 'X')
+		return ("0123456789ABCDEF");
+	else
+		return (NULL);
 }

@@ -6,21 +6,11 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 13:13:35 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/15 13:55:47 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/19 00:00:46 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/ft_printf.h"
-
-char	*base_selector(const char c)
-{
-	if (c == 'x')
-		return ("0123456789abcdef");
-	else if (c == 'X')
-		return ("0123456789ABCDEF");
-	else
-		return (NULL);
-}
 
 int	hash_printer(const char format, unsigned long x, t_cfg *cfg)
 {
@@ -34,13 +24,13 @@ int	hash_printer(const char format, unsigned long x, t_cfg *cfg)
 	i = 0;
 	if (format == 'x' && cfg->hash == TRUE)
 	{
-		i += m_putstr("0x", cfg);
+		i += b_putstr("0x");
 		cfg->hash = FALSE;
 		return (i);
 	}
 	else if (format == 'X' && cfg->hash == TRUE)
 	{
-		i += m_putstr("0X", cfg);
+		i += b_putstr("0X");
 		cfg->hash = FALSE;
 		return (i);
 	}
@@ -56,7 +46,7 @@ int	m_puthexa(const char format, unsigned long x, t_cfg *cfg)
 	hexa_base = base_selector(format);
 	i = 0 + hash_printer(format, x, cfg);
 	if (x >= 16)
-		i += m_puthexa(format, (x / 16), cfg);
-	i += m_putchar(hexa_base[x % 16], cfg);
+		i += b_puthexa(format, (x / 16));
+	i += b_putchar(hexa_base[x % 16]);
 	return (i);
 }

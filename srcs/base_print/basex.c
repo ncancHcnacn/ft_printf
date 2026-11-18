@@ -6,21 +6,11 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 23:25:26 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/18 23:34:59 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/19 00:00:03 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/ft_printf.h"
-
-char	*base_selector(const char c)
-{
-	if (c == 'x')
-		return ("0123456789abcdef");
-	else if (c == 'X')
-		return ("0123456789ABCDEF");
-	else
-		return (NULL);
-}
 
 int	b_puthexa(const char format, unsigned long x)
 {

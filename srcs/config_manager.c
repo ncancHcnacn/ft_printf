@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 14:12:02 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/18 22:48:40 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/19 00:20:22 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ void	flags_getter(const char *str, t_cfg *cfg)
 	{
 		cfg->dot = TRUE;
 		cfg->idx++;
-		if (m_isdigit(str[cfg->idx]))
+		if (m_isdigit(str[cfg->idx]) || str[cfg->idx] == '0')
 			cfg->dot_value = m_atoi(str, cfg);
 	}
 	return ;
