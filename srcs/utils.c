@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 14:26:30 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/15 15:24:18 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/18 22:51:18 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ int	m_atoi(const char *nptr, t_cfg *cfg)
 
 int	m_isdigit(const char c)
 {
-	if (c >= '0' && c <= '9')
+	if (c >= '1' && c <= '9')
 		return (1);
 	return (0);
 }

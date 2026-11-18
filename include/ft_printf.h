@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 12:19:24 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/15 15:32:07 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/18 22:48:56 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ int		format_is_coming(const char *str, t_cfg *cfg);
 int		char_is_format(const char c);
 //CONFIG MANAGER
 void	config_init(t_cfg *config);
+void	config_reset(t_cfg *config);
 void	flags_getter(const char *str, t_cfg *cfg);
 void	update_flags_priority(t_cfg *cfg);
 //UTILS

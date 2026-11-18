@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 14:12:02 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/15 16:08:42 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/18 22:48:40 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,21 @@ void	config_init(t_cfg *config)
 {
 	config->idx = 0;
 	config->len = 0;
+	config->sign = FALSE;
+	config->add_space = FALSE;
+	config->hash = FALSE;
+	config->zero = FALSE;
+	config->align = FALSE;
+	config->larg = 0;
+	config->dot = FALSE;
+	config->dot_value = 0;
+	return ;
+}
+
+void	config_reset(t_cfg *config)
+{
+	config->idx = config->idx;
+	config->len = config->len;
 	config->sign = FALSE;
 	config->add_space = FALSE;
 	config->hash = FALSE;
@@ -45,13 +60,13 @@ void	flags_getter(const char *str, t_cfg *cfg)
 		cfg->idx++;
 	}
 	if (m_isdigit(str[cfg->idx]))
-		cfg->larg = m_atoi(str + cfg->idx, cfg);
+		cfg->larg = m_atoi(str, cfg);
 	if (str[cfg->idx] == '.')
 	{
 		cfg->dot = TRUE;
 		cfg->idx++;
 		if (m_isdigit(str[cfg->idx]))
-			cfg->dot_value = m_atoi(str + cfg->idx, cfg);
+			cfg->dot_value = m_atoi(str, cfg);
 	}
 	return ;
 }

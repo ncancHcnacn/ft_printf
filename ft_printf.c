@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 12:23:04 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/15 16:08:07 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/18 23:03:40 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,9 +49,13 @@ int	ft_printf(const char *str, ...)
 			flags_getter(str, &cfg);
 			update_flags_priority(&cfg);
 			cfg.len += format_decider(args, str[cfg.idx], &cfg);
+			config_reset(&cfg);
 		}
 		else
-			cfg.len += m_putchar(str[cfg.idx], &cfg);
+		{
+			write(1, &str[cfg.idx], 1);
+			cfg.len++;
+		}
 		cfg.idx++;
 	}
 	va_end(args);
@@ -61,5 +65,5 @@ int	ft_printf(const char *str, ...)
 int	main(void)
 {
 	ft_printf("MON PRINTF = %5c\n", 'X');
-	printf("ORG PRINTF = %3c\n", 'X');
+	printf("ORG PRINTF = %5c\n", 'X');
 }
