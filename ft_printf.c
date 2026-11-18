@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 12:23:04 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/18 23:03:40 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/18 23:13:45 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,6 @@ int	ft_printf(const char *str, ...)
 
 int	main(void)
 {
-	ft_printf("MON PRINTF = %5c\n", 'X');
-	printf("ORG PRINTF = %5c\n", 'X');
+	ft_printf("MON PRINTF = %.5s\n", "Hello World");
+	printf("ORG PRINTF = %.5s\n", "Hello World");
 }
