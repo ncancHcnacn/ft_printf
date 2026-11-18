@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 12:19:24 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/18 22:48:56 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/18 23:40:14 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,14 @@ int		m_putnbr(long long x, t_cfg *cfg);
 int		m_puthexa(const char format, unsigned long x, t_cfg *cfg);
 int		m_putadr(void *ptr, t_cfg *cfg);
 int		m_putunnbr(unsigned int x, t_cfg *cfg);
-//PARSINGa
+//BASE PRINT FUNCTIONSa
+int		b_putchar(const char c);
+int		b_putstr(const char *str);
+int		b_putnbr(long long x);
+int		b_puthexa(const char format, unsigned long x);
+int		b_putadr(void *ptr);
+int		b_putunnbr(unsigned int x);
+//PARSING
 int		format_is_coming(const char *str, t_cfg *cfg);
 int		char_is_format(const char c);
 //CONFIG MANAGER

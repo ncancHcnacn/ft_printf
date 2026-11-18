@@ -15,6 +15,8 @@ SRC =	ft_printf.c \
 		srcs/parse.c \
 		srcs/config_manager.c \
 		srcs/utils.c \
+		srcs/base_print/basex.c \
+		srcs/base_print/basey.c \
 
 OBJ = $(SRC:.c=.o)
 

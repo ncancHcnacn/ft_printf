@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 13:12:55 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/15 13:23:39 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/18 23:43:01 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@ int	m_putadr(void *adr, t_cfg *cfg)
 	(void)cfg;
 	i = 0;
 	if (!adr)
-		return (m_putstr("(nil)", cfg));
-	i += m_putstr("0x", cfg);
-	i += m_puthexa('x', (unsigned long)adr, cfg);
+		return (b_putstr("(nil)"));
+	i += b_putstr("0x");
+	i += b_puthexa('x', (unsigned long)adr);
 	return (i);
 }

@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 13:14:47 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/18 23:14:08 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/18 23:42:37 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int	m_putstr(const char *str, t_cfg *cfg)
 	int	i;
 
 	if (!str)
-		return (m_putstr("(null)", cfg));
+		return (b_putstr("(null)"));
 	i = 0;
 	if (cfg->dot == TRUE)
 	{
