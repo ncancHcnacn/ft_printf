@@ -6,8 +6,8 @@ CFLAGS = -Wall -Wextra -Werror
 ARFLAGS := rcs
 
 SRC =	ft_printf.c \
-		srcs/m_putchar.c \
-		srcs/m_putstr.c \
+		srcs/my_print/m_putchar.c \
+		srcs/my_print/m_putstr.c \
 		srcs/m_putadr.c \
 		srcs/m_puthexa.c \
 		srcs/m_putnbr.c \

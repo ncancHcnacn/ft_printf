@@ -6,11 +6,11 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 13:14:47 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/19 00:35:17 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/19 00:37:31 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../include/ft_printf.h"
+#include "../../include/ft_printf.h"
 
 int	m_strlen(const char *str)
 {
