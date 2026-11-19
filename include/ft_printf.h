@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 12:19:24 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/19 00:00:23 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/19 01:16:51 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,4 +66,5 @@ int		get_nbr_len(long long x);
 int		m_atoi(const char *nptr, t_cfg *cfg);
 int		m_isdigit(const char c);
 char	*base_selector(const char c);
+int		put_pad(char c, int n);
 #endif

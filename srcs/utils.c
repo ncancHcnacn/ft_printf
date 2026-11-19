@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 14:26:30 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/19 00:00:55 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/19 01:15:40 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,3 +68,17 @@ char	*base_selector(const char c)
 	else
 		return (NULL);
 }
+
+int	put_pad(char c, int n)
+{
+	int	i;
+
+	i = 0;
+	while (i < n)
+	{
+		write(1, &c, 1);
+		i++;
+	}
+	return (n);
+}
+

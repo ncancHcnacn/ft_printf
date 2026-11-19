@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 13:14:47 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/19 00:37:31 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/19 01:16:28 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,19 +20,6 @@ int	m_strlen(const char *str)
 	while (str[i])
 		i++;
 	return (i);
-}
-
-int	put_pad(char c, int n)
-{
-	int	i;
-
-	i = 0;
-	while (i < n)
-	{
-		write(1, &c, 1);
-		i++;
-	}
-	return (n);
 }
 
 int	m_putstr(const char *str, t_cfg *cfg)
