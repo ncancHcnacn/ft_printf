@@ -78,4 +78,3 @@ cc -Wall -Wextra -Werror main.c -L. -lftprintf -o test
 ### Use of AI
 
 AI was used to help generate the structure of this README. All code in this project was written and understood by the author.
-
